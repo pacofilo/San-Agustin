@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>San Agustín de Hipona — Filosofía</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --font-display:'Cormorant Garamond',serif;
+  --font-body:'Manrope',sans-serif;
+  --bg:#FAF7F2;
+  --bg-card:#FFFFFF;
+  --bg-dark:#1a1a2e;
+  --text:#2d2a32;
+  --text-light:#4a4550;
+  --text-muted:#8a8494;
+  --accent:#7C4DFF;
+  --accent-light:#B388FF;
+  --accent-gold:#D4A84B;
+  --accent-rose:#E85D75;
+  --accent-teal:#26A69A;
+  --accent-blue:#42A5F5;
+  --shadow-sm:0 2px 8px rgba(0,0,0,.06);
+  --shadow-md:0 4px 20px rgba(0,0,0,.08);
+  --shadow-lg:0 8px 40px rgba(0,0,0,.12);
+  --radius:16px;
+  --radius-sm:10px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);background:var(--bg);color:var(--text);line-height:1.7;font-size:16px;overflow-x:hidden}
+
+/* ══════ HERO ══════ */
+.hero{
+  min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  background:linear-gradient(160deg,#1a1a2e 0%,#16213e 30%,#0f3460 60%,#533483 100%);
+  color:#fff;padding:2rem;position:relative;overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;
+  background:radial-gradient(circle at 30% 40%,rgba(124,77,255,.15) 0%,transparent 50%),
+             radial-gradient(circle at 70% 60%,rgba(212,168,75,.1) 0%,transparent 40%);
+  animation:heroFloat 20s ease-in-out infinite;
+}
+@keyframes heroFloat{0%,100%{transform:translate(0,0) rotate(0deg)}50%{transform:translate(2%,1%) rotate(1deg)}}
+.hero-content{position:relative;z-index:2;max-width:800px}
+.hero-badge{display:inline-block;padding:.4rem 1.2rem;border:1px solid rgba(255,255,255,.25);border-radius:30px;font-size:.75rem;letter-spacing:3px;text-transform:uppercase;margin-bottom:1.5rem;backdrop-filter:blur(4px);background:rgba(255,255,255,.06)}
+.hero h1{font-family:var(--font-display);font-size:clamp(2.8rem,7vw,5.5rem);font-weight:700;line-height:1.1;margin-bottom:.8rem;background:linear-gradient(135deg,#fff 40%,var(--accent-gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-sub{font-size:clamp(1rem,2.5vw,1.3rem);color:rgba(255,255,255,.7);font-weight:300;margin-bottom:2rem;max-width:600px;margin-left:auto;margin-right:auto}
+.hero-dates{font-family:var(--font-display);font-size:1.4rem;color:var(--accent-gold);font-weight:600;letter-spacing:2px}
+.scroll-hint{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);color:rgba(255,255,255,.4);font-size:.75rem;letter-spacing:2px;text-transform:uppercase;animation:bounce 2s infinite}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(8px)}}
+
+/* ══════ NAV ══════ */
+.sticky-nav{position:sticky;top:0;z-index:100;background:rgba(250,247,242,.92);backdrop-filter:blur(12px);border-bottom:1px solid rgba(0,0,0,.06);padding:.8rem 2rem;transition:box-shadow .3s}
+.sticky-nav.scrolled{box-shadow:var(--shadow-sm)}
+.nav-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:1rem;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.nav-inner::-webkit-scrollbar{display:none}
+.nav-brand{font-family:var(--font-display);font-weight:700;font-size:1.1rem;color:var(--accent);white-space:nowrap;cursor:pointer}
+.nav-links{display:flex;gap:.5rem;margin-left:auto}
+.nav-link{padding:.4rem .8rem;border-radius:8px;font-size:.7rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:all .3s;white-space:nowrap;color:var(--text-muted);border:none;background:none}
+.nav-link:hover,.nav-link.active{background:var(--accent);color:#fff}
+
+/* ══════ SECTIONS ══════ */
+.main-content{max-width:1200px;margin:0 auto;padding:2rem 1.5rem}
+.section-title{font-family:var(--font-display);font-size:clamp(2rem,4vw,3rem);font-weight:700;text-align:center;margin:3rem 0 1rem;color:var(--text);line-height:1.2}
+.section-subtitle{text-align:center;color:var(--text-muted);font-size:.95rem;max-width:600px;margin:0 auto 2.5rem}
+
+/* ══════ CARDS GRID ══════ */
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.5rem;margin-bottom:3rem}
+
+/* ══════ CARD — MODAL TRIGGER ══════ */
+.card{
+  background:var(--bg-card);border-radius:var(--radius);padding:1.8rem;cursor:pointer;
+  border:1px solid rgba(0,0,0,.05);transition:all .4s cubic-bezier(.25,.46,.45,.94);position:relative;overflow:hidden;
+}
+.card::before{content:'';position:absolute;top:0;left:0;width:100%;height:4px;transition:height .4s}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg)}
+.card:hover::before{height:6px}
+.card-icon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:1rem}
+.card-title{font-family:var(--font-display);font-size:1.25rem;font-weight:700;margin-bottom:.5rem}
+.card-desc{font-size:.85rem;color:var(--text-light);line-height:1.6}
+.card-action{display:inline-flex;align-items:center;gap:.3rem;margin-top:1rem;font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:1px}
+
+/* Card colors */
+.card--violet::before{background:var(--accent)}
+.card--violet .card-icon{background:rgba(124,77,255,.1);color:var(--accent)}
+.card--violet .card-action{color:var(--accent)}
+
+.card--gold::before{background:var(--accent-gold)}
+.card--gold .card-icon{background:rgba(212,168,75,.1);color:var(--accent-gold)}
+.card--gold .card-action{color:var(--accent-gold)}
+
+.card--rose::before{background:var(--accent-rose)}
+.card--rose .card-icon{background:rgba(232,93,117,.1);color:var(--accent-rose)}
+.card--rose .card-action{color:var(--accent-rose)}
+
+.card--teal::before{background:var(--accent-teal)}
+.card--teal .card-icon{background:rgba(38,166,154,.1);color:var(--accent-teal)}
+.card--teal .card-action{color:var(--accent-teal)}
+
+.card--blue::before{background:var(--accent-blue)}
+.card--blue .card-icon{background:rgba(66,165,245,.1);color:var(--accent-blue)}
+.card--blue .card-action{color:var(--accent-blue)}
+
+/* ══════ MODAL ══════ */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:1000;display:none;align-items:center;justify-content:center;padding:1.5rem;backdrop-filter:blur(4px);opacity:0;transition:opacity .3s}
+.modal-overlay.show{display:flex;opacity:1}
+.modal{background:var(--bg);border-radius:var(--radius);max-width:800px;width:100%;max-height:85vh;overflow-y:auto;position:relative;animation:modalIn .4s ease}
+@keyframes modalIn{from{transform:translateY(30px) scale(.96);opacity:0}to{transform:translateY(0) scale(1);opacity:1}}
+.modal-header{position:sticky;top:0;background:var(--bg);padding:1.5rem 2rem 1rem;border-bottom:1px solid rgba(0,0,0,.06);display:flex;align-items:center;gap:1rem;z-index:2}
+.modal-header-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0}
+.modal-header h2{font-family:var(--font-display);font-size:1.5rem;font-weight:700;flex:1}
+.modal-close{width:36px;height:36px;border-radius:50%;border:none;background:rgba(0,0,0,.05);cursor:pointer;font-size:1.2rem;display:flex;align-items:center;justify-content:center;transition:all .3s;flex-shrink:0}
+.modal-close:hover{background:var(--accent-rose);color:#fff}
+.modal-body{padding:1.5rem 2rem 2rem}
+.modal-body p{margin-bottom:1rem;font-size:.92rem;color:var(--text-light)}
+.modal-body h3{font-family:var(--font-display);font-size:1.2rem;font-weight:700;margin:1.5rem 0 .6rem;color:var(--text)}
+.modal-body h4{font-family:var(--font-display);font-size:1.05rem;font-weight:700;margin:1.2rem 0 .5rem;color:var(--text-light)}
+.modal-body blockquote{border-left:3px solid var(--accent-gold);padding:.8rem 1.2rem;margin:1rem 0;background:rgba(212,168,75,.06);border-radius:0 var(--radius-sm) var(--radius-sm) 0;font-style:italic;font-family:var(--font-display);font-size:1rem;color:var(--text-light)}
+.modal-body ul{padding-left:1.2rem;margin:.5rem 0 1rem}
+.modal-body li{font-size:.9rem;color:var(--text-light);margin-bottom:.4rem}
+.concept-chip{display:inline-block;padding:.2rem .6rem;border-radius:6px;font-size:.75rem;font-weight:600;margin:.2rem}
+.concept-chip--violet{background:rgba(124,77,255,.1);color:var(--accent)}
+.concept-chip--gold{background:rgba(212,168,75,.1);color:var(--accent-gold)}
+.concept-chip--rose{background:rgba(232,93,117,.1);color:var(--accent-rose)}
+
+/* ══════ SUBPAGE ══════ */
+.subpage{display:none;animation:fadeIn .5s ease}
+.subpage.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.back-btn{display:inline-flex;align-items:center;gap:.5rem;padding:.6rem 1.2rem;border-radius:10px;border:1px solid rgba(0,0,0,.1);background:var(--bg-card);font-family:var(--font-body);font-size:.8rem;font-weight:600;cursor:pointer;transition:all .3s;margin-bottom:2rem;color:var(--text)}
+.back-btn:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+.subpage-hero{padding:3rem 2rem;border-radius:var(--radius);margin-bottom:2rem;color:#fff;position:relative;overflow:hidden}
+.subpage-hero h2{font-family:var(--font-display);font-size:clamp(1.8rem,4vw,2.8rem);font-weight:700;margin-bottom:.5rem;position:relative;z-index:2}
+.subpage-hero p{font-size:.95rem;opacity:.85;max-width:600px;position:relative;z-index:2}
+.content-block{background:var(--bg-card);border-radius:var(--radius);padding:2rem;margin-bottom:1.5rem;border:1px solid rgba(0,0,0,.05)}
+.content-block h3{font-family:var(--font-display);font-size:1.3rem;font-weight:700;margin-bottom:.8rem;color:var(--text)}
+.content-block h4{font-family:var(--font-display);font-size:1.1rem;font-weight:600;margin:1rem 0 .5rem;color:var(--text-light)}
+.content-block p{font-size:.9rem;color:var(--text-light);margin-bottom:.8rem}
+.content-block blockquote{border-left:3px solid var(--accent-gold);padding:.8rem 1.2rem;margin:1rem 0;background:rgba(212,168,75,.06);border-radius:0 var(--radius-sm) var(--radius-sm) 0;font-style:italic;font-family:var(--font-display);font-size:1rem;color:var(--text-light)}
+.content-block ul,.content-block ol{padding-left:1.2rem;margin:.5rem 0 1rem}
+.content-block li{font-size:.88rem;color:var(--text-light);margin-bottom:.4rem}
+.tag{display:inline-block;padding:.2rem .7rem;border-radius:20px;font-size:.7rem;font-weight:600;letter-spacing:.5px;text-transform:uppercase;margin-bottom:1rem}
+
+/* ══════ ACCORDION ══════ */
+.accordion{border:1px solid rgba(0,0,0,.06);border-radius:var(--radius-sm);margin-bottom:.8rem;overflow:hidden}
+.accordion-header{padding:1rem 1.2rem;cursor:pointer;display:flex;align-items:center;justify-content:space-between;font-weight:600;font-size:.9rem;background:var(--bg-card);transition:background .3s}
+.accordion-header:hover{background:rgba(124,77,255,.03)}
+.accordion-header .arrow{transition:transform .3s;font-size:.8rem}
+.accordion.open .accordion-header .arrow{transform:rotate(180deg)}
+.accordion-content{max-height:0;overflow:hidden;transition:max-height .4s ease}
+.accordion.open .accordion-content{max-height:5000px}
+.accordion-inner{padding:0 1.2rem 1.2rem}
+.accordion-inner p{font-size:.88rem;color:var(--text-light);margin-bottom:.6rem}
+
+/* ══════ TIMELINE ══════ */
+.timeline{position:relative;padding-left:2rem;margin:1.5rem 0}
+.timeline::before{content:'';position:absolute;left:.5rem;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--accent),var(--accent-gold))}
+.timeline-item{position:relative;margin-bottom:1.5rem;padding-left:1.5rem}
+.timeline-item::before{content:'';position:absolute;left:-1.55rem;top:.5rem;width:10px;height:10px;border-radius:50%;background:var(--accent);border:2px solid var(--bg)}
+.timeline-date{font-size:.75rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:1px}
+.timeline-text{font-size:.88rem;color:var(--text-light)}
+
+/* ══════ FOOTER ══════ */
+footer{background:var(--bg-dark);color:rgba(255,255,255,.6);text-align:center;padding:2.5rem 1.5rem;margin-top:4rem}
+footer .brand{font-family:var(--font-display);font-size:1.3rem;color:#fff;font-weight:700;margin-bottom:.5rem}
+footer p{font-size:.8rem}
+
+/* ══════ RESPONSIVE ══════ */
+@media(max-width:768px){
+  .cards-grid{grid-template-columns:1fr}
+  .modal{max-height:95vh;border-radius:var(--radius) var(--radius) 0 0}
+  .modal-body,.modal-header{padding:1rem 1.2rem}
+  .content-block{padding:1.2rem}
+  .sticky-nav{padding:.6rem 1rem}
+}
+</style>
+</head>
+<body>
+
+<!-- ══════ HERO ══════ -->
+<header class="hero" id="top">
+  <div class="hero-content">
+    <div class="hero-badge">Historia de la Filosofía — PAU</div>
+    <h1>San Agustín de Hipona</h1>
+    <p class="hero-sub">La primera gran síntesis entre el cristianismo y la filosofía platónica. Obispo, teólogo y padre de la Iglesia.</p>
+    <div class="hero-dates">354 – 430 d.C.</div>
+  </div>
+  <div class="scroll-hint">↓ Explorar</div>
+</header>
+
+<!-- ══════ NAV ══════ -->
+<nav class="sticky-nav" id="mainNav">
+  <div class="nav-inner">
+    <div class="nav-brand" onclick="showMain()">S. Agustín</div>
+    <div class="nav-links">
+      <button class="nav-link active" onclick="showMain()">Inicio</button>
+      <button class="nav-link" onclick="goToSub('sub-contexto')">Contexto</button>
+      <button class="nav-link" onclick="goToSub('sub-influencias')">Influencias</button>
+      <button class="nav-link" onclick="goToSub('sub-ciudad')">Ciudad de Dios</button>
+      <button class="nav-link" onclick="goToSub('sub-conocimiento')">Conocimiento</button>
+      <button class="nav-link" onclick="goToSub('sub-comentario')">Comentario</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ══════ MAIN PAGE ══════ -->
+<div id="mainPage" class="subpage active">
+<main class="main-content">
+
+  <h2 class="section-title">Explora el pensamiento agustiniano</h2>
+  <p class="section-subtitle">Pincha en cada tarjeta para desplegar información o navegar a una sección completa</p>
+
+  <div class="cards-grid">
+
+    <!-- CARD 1 — MODAL: Vida -->
+    <div class="card card--gold" onclick="openModal('modalVida')">
+      <div class="card-icon">📜</div>
+      <div class="card-title">Vida de Agustín</div>
+      <div class="card-desc">Desde Tagaste hasta el obispado de Hipona: su itinerario vital, su conversión y su legado.</div>
+      <div class="card-action">Ver resumen →</div>
+    </div>
+
+    <!-- CARD 2 — SUBPAGE: Contexto histórico -->
+    <div class="card card--violet" onclick="goToSub('sub-contexto')">
+      <div class="card-icon">🏛️</div>
+      <div class="card-title">Contexto histórico</div>
+      <div class="card-desc">La decadencia del Imperio Romano, el auge del cristianismo y la Patrística.</div>
+      <div class="card-action">Ir a sección →</div>
+    </div>
+
+    <!-- CARD 3 — SUBPAGE: Influencias -->
+    <div class="card card--teal" onclick="goToSub('sub-influencias')">
+      <div class="card-icon">🔗</div>
+      <div class="card-title">Influencias filosóficas</div>
+      <div class="card-desc">Maniqueísmo, Cicerón y Plotino: las tres fuentes que forjaron su pensamiento.</div>
+      <div class="card-action">Ir a sección →</div>
+    </div>
+
+    <!-- CARD 4 — MODAL: Dios y el hombre -->
+    <div class="card card--rose" onclick="openModal('modalDios')">
+      <div class="card-icon">✦</div>
+      <div class="card-title">Dios y el ser humano</div>
+      <div class="card-desc">Teología apofática, el hombre como imago Dei, cuerpo y alma, la Trinidad en nosotros.</div>
+      <div class="card-action">Ver resumen →</div>
+    </div>
+
+    <!-- CARD 5 — SUBPAGE: Ciudad de Dios -->
+    <div class="card card--gold" onclick="goToSub('sub-ciudad')">
+      <div class="card-icon">⚔️</div>
+      <div class="card-title">La Ciudad de Dios</div>
+      <div class="card-desc">Las dos ciudades, la filosofía de la historia y la teología política de Agustín.</div>
+      <div class="card-action">Ir a sección →</div>
+    </div>
+
+    <!-- CARD 6 — MODAL: Amor y felicidad -->
+    <div class="card card--teal" onclick="openModal('modalAmor')">
+      <div class="card-icon">❤️</div>
+      <div class="card-title">El amor y la felicidad</div>
+      <div class="card-desc">El voluntarismo agustiniano, las clases de amor y la búsqueda de la felicidad verdadera.</div>
+      <div class="card-action">Ver resumen →</div>
+    </div>
+
+    <!-- CARD 7 — MODAL: Problema del mal -->
+    <div class="card card--rose" onclick="openModal('modalMal')">
+      <div class="card-icon">⚡</div>
+      <div class="card-title">El problema del mal</div>
+      <div class="card-desc">El mal como privación de bien. Libertad, pecado y gracia: contra maniqueos y pelagianos.</div>
+      <div class="card-action">Ver resumen →</div>
+    </div>
+
+    <!-- CARD 8 — SUBPAGE: Conocimiento -->
+    <div class="card card--blue" onclick="goToSub('sub-conocimiento')">
+      <div class="card-icon">💡</div>
+      <div class="card-title">Conocimiento e iluminación</div>
+      <div class="card-desc">Si fallor, sum. Fe y razón. Las tres facultades y la teoría de la iluminación divina.</div>
+      <div class="card-action">Ir a sección →</div>
+    </div>
+
+    <!-- CARD 9 — SUBPAGE: Comentario de texto -->
+    <div class="card card--violet" onclick="goToSub('sub-comentario')">
+      <div class="card-icon">📖</div>
+      <div class="card-title">Comentario de texto</div>
+      <div class="card-desc">Análisis de los capítulos XXVI y XXVII del libro XI de La Ciudad de Dios.</div>
+      <div class="card-action">Ir a sección →</div>
+    </div>
+
+  </div>
+</main>
+</div>
+
+<!-- ══════ SUBPAGE: CONTEXTO HISTÓRICO ══════ -->
+<div id="sub-contexto" class="subpage">
+<main class="main-content">
+  <button class="back-btn" onclick="showMain()">← Volver al inicio</button>
+  <div class="subpage-hero" style="background:linear-gradient(135deg,#1a1a2e,#533483)">
+    <h2>Marco histórico y cultural</h2>
+    <p>La vida de San Agustín (354-430) coincide con la decadencia del Imperio Romano de Occidente</p>
+  </div>
+
+  <div class="content-block">
+    <span class="tag" style="background:rgba(124,77,255,.1);color:var(--accent)">Contexto político</span>
+    <h3>Caída del Imperio Romano</h3>
+    <p>Históricamente, la vida de Agustín coincide con la decadencia del Imperio Romano de Occidente, que quedó definitivamente dividido a la muerte del emperador Teodosio (395) en el Imperio de Occidente y el Imperio de Oriente.</p>
+    <p>Entre las causas de la caída del Imperio podemos citar la amenaza exterior de los pueblos bárbaros, el desmembramiento político, la crisis económica, el descontento social y la anarquía militar.</p>
+    <p>El hecho histórico más dramático fue la entrada de Alarico en Roma hacia el 410, que supuso una gran conmoción. Esta convulsión histórica es, precisamente, el contexto inmediato en que se escribe <em>La Ciudad de Dios</em>.</p>
+  </div>
+
+  <div class="content-block">
+    <span class="tag" style="background:rgba(212,168,75,.1);color:var(--accent-gold)">Contexto religioso</span>
+    <h3>El triunfo del cristianismo</h3>
+    <p>El hecho más importante es la privilegiada situación institucional en que queda el Cristianismo a partir del siglo IV. El reconocimiento en el 313 de la libertad religiosa por Constantino y Licinio pone al Cristianismo en situación de igualdad frente a las otras religiones.</p>
+    <p>A partir del Edicto de Tesalónica (380), con el emperador Teodosio, el Imperio se convierte en un Estado confesional: la religión cristiana es impuesta por el poder, se prohíbe el paganismo, se clausuran sus templos y se persigue la herejía. La Iglesia llegó a constituir una sociedad particular dentro del Estado con organización y bienes propios.</p>
+    <p>El cristianismo pasó de ser una religión perseguida a ser una religión perseguidora. No será hasta los siglos XIV y XV hasta su decadencia, al menos en el campo de la filosofía.</p>
+  </div>
+
+  <div class="content-block">
+    <span class="tag" style="background:rgba(232,93,117,.1);color:var(--accent-rose)">Contexto filosófico</span>
+    <h3>La Patrística</h3>
+    <p>Se conoce con el nombre de <strong>Patrística</strong> a los primeros pensadores cristianos que vivieron entre los siglos I al VI. Fueron obispos en su mayoría y su principal objetivo fue la creación de una filosofía cristiana mediante una sistemática adaptación de la filosofía griega.</p>
+    <p>La Patrística persiguió dos fines fundamentales: defender la ortodoxia religiosa frente a los ataques del paganismo y de las herejías internas, y transmitir y difundir la doctrina cristiana entre los no creyentes.</p>
+    <h4>Dos actitudes ante la filosofía griega</h4>
+    <p><strong>Tertuliano</strong> consideraba la filosofía pagana algo pernicioso y disparatado, mientras que <strong>San Clemente de Alejandría</strong> la consideraba un don de Dios, una preparación para el conocimiento de Cristo. Triunfó la actitud favorable a la filosofía, y fueron favorables teólogos como San Justino, Eusebio de Cesarea, Clemente y Orígenes.</p>
+    <p>El platonismo fue la doctrina más aceptada por los teólogos cristianos, y los principales problemas teológicos que exigieron nociones filosóficas fueron: la Trinidad, la encarnación, la creación, las relaciones entre libertad y gracia, y entre fe y razón.</p>
+  </div>
+
+  <div class="content-block">
+    <span class="tag" style="background:rgba(38,166,154,.1);color:var(--accent-teal)">Herejías</span>
+    <h3>La lucha contra las herejías</h3>
+    <p>Agustín dedicará su vida y obra a esclarecer racionalmente los fundamentos del cristianismo y a luchar contra los enemigos de la Iglesia.</p>
+    <div class="accordion">
+      <div class="accordion-header" onclick="toggleAccordion(this)"><span>Arrianismo</span><span class="arrow">▼</span></div>
+      <div class="accordion-content"><div class="accordion-inner"><p>Sostenía que el Hijo de Dios no es igual al Padre, negando así la consustancialidad de las tres personas de la Trinidad.</p></div></div>
+    </div>
+    <div class="accordion">
+      <div class="accordion-header" onclick="toggleAccordion(this)"><span>Nestorianismo</span><span class="arrow">▼</span></div>
+      <div class="accordion-content"><div class="accordion-inner"><p>Niega la divinidad plena de Jesucristo, separando en él la naturaleza humana de la divina.</p></div></div>
+    </div>
+    <div class="accordion">
+      <div class="accordion-header" onclick="toggleAccordion(this)"><span>Donatismo</span><span class="arrow">▼</span></div>
+      <div class="accordion-content"><div class="accordion-inner"><p>Cristianos rigoristas que negaban la posibilidad de perdonar ciertos pecados graves. Querían constituir una iglesia radical, de los puros. Agustín los combatió enérgicamente.</p></div></div>
+    </div>
+    <div class="accordion">
+      <div class="accordion-header" onclick="toggleAccordion(this)"><span>Pelagianismo</span><span class="arrow">▼</span></div>
+      <div class="accordion-content"><div class="accordion-inner"><p>Pelagio minimizaba los efectos del pecado original y consideraba al ser humano libre y capaz de realizar el bien por sí mismo, sin ayuda de la gracia divina. Agustín se opuso frontalmente a esta doctrina.</p></div></div>
+    </div>
+  </div>
+
+  <div class="content-block">
+    <h3>Novedades del cristianismo frente a la filosofía griega</h3>
+    <p>El cristianismo aportó ideas completamente nuevas y de gran relevancia filosófica:</p>
+    <ul>
+      <li><strong>Creación de la nada</strong>, contra el principio griego de que de la nada, nada surge.</li>
+      <li><strong>Historia lineal</strong> (Génesis → venida de Cristo → Juicio Final), frente a la historia cíclica griega.</li>
+      <li><strong>Providencia</strong>: Dios interviene directamente en la historia.</li>
+      <li><strong>Monoteísmo</strong>: un Dios único que se define como el Ser: «Yo soy el que soy».</li>
+      <li><strong>Omnipotencia divina</strong> y paternidad divina: el hombre hecho a imagen y semejanza de Dios.</li>
+      <li><strong>Resurrección del cuerpo</strong>, no solo inmortalidad del alma.</li>
+      <li><strong>Fe</strong> como nuevo camino de conocimiento, frente a la primacía de la razón griega.</li>
+    </ul>
+  </div>
+
+  <button class="back-btn" onclick="showMain()">← Volver al inicio</button>
+</main>
+</div>
+
+<!-- ══════ SUBPAGE: INFLUENCIAS ══════ -->
+<div id="sub-influencias" class="subpage">
+<main class="main-content">
+  <button class="back-btn" onclick="showMain()">← Volver al inicio</button>
+  <div class="subpage-hero" style="background:linear-gradient(135deg,#0f3460,#26A69A)">
+    <h2>Influencias filosóficas</h2>
+    <p>Maniqueísmo, Cicerón y el neoplatonismo de Plotino: las tres fuentes del pensamiento agustiniano</p>
+  </div>
+
+  <div class="content-block">
+    <span class="tag" style="background:rgba(232,93,117,.1);color:var(--accent-rose)">Religión dualista</span>
+    <h3>El Maniqueísmo</h3>
+    <p>Agustín fue maniqueo durante nueve años. El maniqueísmo fue una religión universalista fundada por el sabio persa Mani (c. 215-276). Era esencialmente <strong>dualista</strong>: dos principios eternos e irreductibles, el Bien (la Luz) y el Mal (las Tinieblas), cuyo choque habría dado origen al mundo.</p>
+    <p>En el ser humano, el espíritu o luz se encuentra cautivo por la materia corporal. El alma sería de la misma sustancia que Dios, mientras que el cuerpo encarnaría el principio negativo. Los maniqueos negaban así la responsabilidad humana por los males cometidos, atribuyéndolos al dominio del mal sobre nuestra vida.</p>
+    <h4>¿Qué atrajo a Agustín?</h4>
+    <p>La respuesta maniquea al problema del mal: la necesidad de preservar dentro de él un oasis de bondad que no era él mismo, sino que sufría los ataques de la parte mala que le apresaba.</p>
+    <h4>¿Qué rechazó?</h4>
+    <p>Sobre todo la debilidad e ineficacia del Bien, de la Luz. Para los maniqueos, Dios era de una inocencia tan inmaculada como para estar peligrosamente privado de su omnipotencia. Agustín insistirá en que <strong>el mal no es una sustancia</strong>, sino una privación de bien.</p>
+  </div>
+
+  <div class="content-block">
+    <span class="tag" style="background:rgba(212,168,75,.1);color:var(--accent-gold)">Filosofía clásica</span>
+    <h3>Cicerón</h3>
+    <p>Vivió en el siglo I a.C. y su importancia radica en su papel de transmisor de la filosofía griega al mundo romano. Gran escritor y orador, Agustín lo estudió y utilizó sobre todo para sus clases de retórica.</p>
+    <p>La lectura del <em>Hortensio</em> de Cicerón resultó decisiva: era una exhortación a la filosofía entendida como búsqueda de la sabiduría y práctica de la virtud para alcanzar la felicidad. Tocó una fibra muy sensible del corazón de Agustín, encendiendo un fuego que no se extinguiría.</p>
+    <p>Cicerón rechazó el escepticismo extremo y creía en nociones innatas inscritas en nuestra naturaleza. En ética se inclinó hacia el estoicismo. Creía en la Providencia y en la inmortalidad del alma.</p>
+  </div>
+
+  <div class="content-block">
+    <span class="tag" style="background:rgba(124,77,255,.1);color:var(--accent)">Neoplatonismo</span>
+    <h3>Plotino y el neoplatonismo</h3>
+    <p>Plotino es el último gran filósofo clásico y la influencia decisiva en San Agustín. Su filosofía es una continuación del pensamiento platónico con elementos originales.</p>
+    <p>Plotino destaca la absoluta <strong>trascendencia de Dios</strong>, al que solo puede llamarse el <strong>Uno</strong> o el <strong>Bien</strong>. Todo procede del Uno por <strong>emanación</strong>, como la luz se expande desde un foco original.</p>
+    <h4>Proceso de emanación</h4>
+    <p><strong>Uno → Inteligencia (Nous) → Alma → Seres corpóreos → Materia.</strong></p>
+    <p>La primera emanación del Uno es la <strong>Inteligencia</strong> (Nous), que contiene las Ideas o arquetipos eternos. Del Nous procede el <strong>Alma</strong>, que vivifica el mundo sensible. La emanación concluye en la <strong>materia</strong>, causa del mal.</p>
+    <h4>El retorno al Uno</h4>
+    <p>Igual que hay un proceso descendente, también se da un proceso ascendente inverso. Las tres hipóstasis (Uno, Intelecto, Alma) se encuentran también en nuestro interior. <strong>Ahondar el interior es ascender hacia lo divino.</strong></p>
+    <h4>Semejanzas con San Agustín</h4>
+    <ul>
+      <li>La importancia de la <strong>interioridad</strong> y la visión interior.</li>
+      <li>El <strong>mal como privación</strong> y carencia (en Plotino asociado a la materia).</li>
+      <li>Las tres hipóstasis se reflejan en la <strong>Trinidad</strong> cristiana.</li>
+    </ul>
+    <h4>Diferencias con San Agustín</h4>
+    <ul>
+      <li>En la Trinidad cristiana hay tres personas distintas pero una sola naturaleza; en Plotino, las hipóstasis están jerarquizadas.</li>
+      <li>El cristianismo opone a la <strong>emanación</strong> la <strong>creación de la nada</strong>, subrayando la distancia entre Dios y las criaturas.</li>
+    </ul>
+  </div>
+
+  <button class="back-btn" onclick="showMain()">← Volver al inicio</button>
+</main>
+</div>
+
+<!-- ══════ SUBPAGE: CIUDAD DE DIOS ══════ -->
+<div id="sub-ciudad" class="subpage">
+<main class="main-content">
+  <button class="back-btn" onclick="showMain()">← Volver al inicio</button>
+  <div class="subpage-hero" style="background:linear-gradient(135deg,#533483,#D4A84B)">
+    <h2>La Ciudad de Dios</h2>
+    <p>La primera filosofía de la historia y la dialéctica entre las dos ciudades</p>
+  </div>
+
+  <div class="content-block">
+    <h3>La obra</h3>
+    <p>Es una verdadera obra enciclopédica por la multitud de temas que trata: la naturaleza de Dios, el martirio, el origen del bien y del mal, el pecado, el derecho y la ley, el tiempo y el espacio, la Providencia, el destino y la historia.</p>
+    <p>Agustín la escribe para defender a los cristianos de las acusaciones que les hacían responsables de la caída de Roma (410). Los romanos cultos paganos, como Volusiano, prefecto de Roma, sostenían que los cristianos habían debilitado las ideas tradicionales del Imperio al rechazar la divinidad del emperador.</p>
+    <p>Agustín responde: no los cristianos, sino los vicios, la relajación y el desgobierno han llevado al Imperio a la decadencia.</p>
+  </div>
+
+  <div class="content-block">
+    <h3>Las dos ciudades</h3>
+    <blockquote>«Dos amores fundaron dos ciudades. El amor propio hasta el desprecio de Dios fundó la ciudad terrena. Y el amor de Dios hasta el desprecio de sí mismo fundó la ciudad celestial.» (La ciudad de Dios, XIV, 28)</blockquote>
+    <p>Las dos ciudades son metáforas y realidades de dos fuerzas en conflicto. El amor al bien o la opción por el mal.</p>
+    <h4>Ciudad de Dios (civitas Dei)</h4>
+    <p>Fundada en el amor a Dios. Engendra paz, justicia y armonía. Representada bíblicamente por Abel y Jerusalén. Aspira a la paz eterna.</p>
+    <h4>Ciudad terrena (civitas terrena)</h4>
+    <p>Fundada en el amor propio desordenado. Causa de odio, violencia e injusticia. Representada por Caín y Babilonia. Se caracteriza por la envidia, el afán de dominio y el orgullo.</p>
+  </div>
+
+  <div class="content-block">
+    <h3>Interpretación: ¿Iglesia = Ciudad de Dios?</h3>
+    <p><strong>No deben identificarse sin más</strong> las dos ciudades con la Iglesia y el Estado. Para Agustín, ambas ciudades se encuentran <strong>mezcladas</strong> en cualquier sociedad a lo largo de la Historia. La separación definitiva no tendrá lugar hasta el Juicio Final.</p>
+    <p>La Iglesia es «ciudad de Dios», pero alberga también hombres carnales. El Estado no es necesariamente malo: Agustín concibe la sociedad como «una multitud de criaturas racionales asociadas de común acuerdo en cuanto a las cosas que aman». El fundamento de su orden debe ser la justicia, que garantiza la paz.</p>
+    <p>Sin embargo, Agustín insiste en la imposibilidad de que el Estado realice auténticamente la justicia a menos que esté guiado por los principios morales del cristianismo. Lo temporal debe estar regido por lo divino.</p>
+  </div>
+
+  <div class="content-block">
+    <h3>Filosofía de la historia</h3>
+    <p>Se considera a San Agustín el <strong>fundador de la filosofía de la historia</strong>. La Ciudad de Dios es el primer intento de coordinar los acontecimientos históricos bajo una visión unitaria.</p>
+    <ul>
+      <li>Una <strong>concepción lineal del tiempo</strong> sustituye a la circular griega: hay un principio (Génesis) y un fin (Juicio Final).</li>
+      <li>La historia es el escenario de la acción providente y salvadora de Dios, con <strong>Cristo como eje y centro</strong>.</li>
+      <li>Todo progreso de la humanidad se realiza en el sentido de un aumento de la ciudad celeste a expensas de la terrena.</li>
+      <li>Al final, la <em>civitas terrena</em> perecerá y saldrá vencedora la <em>civitas Dei</em>, «pues el bien es inmortal y la victoria ha de ser de Dios».</li>
+    </ul>
+  </div>
+
+  <button class="back-btn" onclick="showMain()">← Volver al inicio</button>
+</main>
+</div>
+
+<!-- ══════ SUBPAGE: CONOCIMIENTO ══════ -->
+<div id="sub-conocimiento" class="subpage">
+<main class="main-content">
+  <button class="back-btn" onclick="showMain()">← Volver al inicio</button>
+  <div class="subpage-hero" style="background:linear-gradient(135deg,#0f3460,#42A5F5)">
+    <h2>Conocimiento e iluminación</h2>
+    <p>Fe y razón, el anticipo del cogito cartesiano y la teoría de la iluminación divina</p>
+  </div>
+
+  <div class="content-block">
+    <h3>Fe y razón: «creo para entender»</h3>
+    <p>Agustín es ante todo un teólogo, más preocupado por ahondar en la revelación divina que por elaborar una filosofía sistemática. Su lema es <strong>«fides quaerens intellectum»</strong> (una fe que busca entender).</p>
+    <p>Fe y razón se distinguen y se complementan: <strong>creemos para entender y entendemos para creer</strong>. La fe no anula la razón, sino que la sana, purifica los ojos interiores para que puedan conocer de verdad.</p>
+  </div>
+
+  <div class="content-block">
+    <h3>Si fallor, sum — el anticipo del cogito</h3>
+    <p>Agustín fue el primer filósofo en expresar que la duda respecto de cualquier verdad fracasa ante la certeza de que «yo soy». <strong>Si me engaño, existo</strong> (<em>si fallor, sum</em>). Es un claro anticipo del <em>cogito</em> cartesiano.</p>
+    <blockquote>«Si me engaño, existo; pues quien no existe no puede tampoco engañarse; y por esto, si me engaño, existo.»</blockquote>
+    <p>Pero el cogito agustiniano va más allá que el de Descartes. No implica solo el «soy», sino también el «vivo» y el «comprendo». Y añade una tercera verdad: <strong>que amamos</strong>. Ser, conocer y amar son las tres certezas fundamentales, reflejo de la Trinidad en nosotros.</p>
+  </div>
+
+  <div class="content-block">
+    <h3>Las tres facultades de conocimiento</h3>
+    <div class="accordion">
+      <div class="accordion-header" onclick="toggleAccordion(this)"><span>1. La sensación (conocimiento sensible)</span><span class="arrow">▼</span></div>
+      <div class="accordion-content"><div class="accordion-inner">
+        <p>Es el inicio del conocimiento. Percibimos colores, sonidos, olores, sabores y texturas. De las cosas materiales formamos imágenes que guardamos en la memoria. Sin embargo, la sensación no puede proporcionarnos verdades necesarias y universales.</p>
+      </div></div>
+    </div>
+    <div class="accordion">
+      <div class="accordion-header" onclick="toggleAccordion(this)"><span>2. La razón (ratio)</span><span class="arrow">▼</span></div>
+      <div class="accordion-content"><div class="accordion-inner">
+        <p>Es el movimiento por el cual la mente pasa de un conocimiento a otro, asociándolos o disociándolos. La razón se ocupa del conocimiento práctico y discursivo.</p>
+      </div></div>
+    </div>
+    <div class="accordion">
+      <div class="accordion-header" onclick="toggleAccordion(this)"><span>3. El intelecto (intellectus)</span><span class="arrow">▼</span></div>
+      <div class="accordion-content"><div class="accordion-inner">
+        <p>Es una facultad del alma iluminada directamente por la luz divina. Es una visión interior mediante la cual el pensamiento percibe la verdad. El intelecto es la visión; la ratio es el acto de ver. La sabiduría es ante todo contemplativa y pertenece al intelecto.</p>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="content-block">
+    <h3>La teoría de la iluminación</h3>
+    <p>El problema: siendo nosotros seres limitados, mudables y finitos, ¿cómo podemos conocer <strong>verdades eternas e inmutables</strong>?</p>
+    <p>La verdad no puede ser mudable, sino eterna y necesaria (como decía Platón). Pero el alma no es eterna y sí mudable e imperfecta, luego no puede ella ser creadora de la verdad. El alma encuentra en sí misma algo que es más que ella misma.</p>
+    <p>Por tanto, solo Dios puede ser el fundamento de una verdad y una certeza absolutas. <strong>Dios ilumina al alma</strong> para que de verdad conozca, de modo análogo a como el sol ilumina al ojo para que perciba los objetos materiales.</p>
+    <blockquote>«Noli foras ire; in te ipsum redi. In interiori homine habitat veritas.» — No vayas fuera; vuelve a ti mismo. En el interior del hombre habita la verdad.</blockquote>
+  </div>
+
+  <div class="content-block">
+    <h3>La creación: el ejemplarismo</h3>
+    <p>Dios crea el mundo <strong>de la nada</strong> (<em>ex nihilo</em>) conforme a las <strong>Ideas eternas</strong> que están en su mente. El mundo es destello del divino modelo, reflejo de las Ideas divinas. Las esencias de las cosas están presentes en la mente divina desde toda la eternidad.</p>
+    <p>Además, Dios crea sirviéndose de unas <strong>razones seminales</strong> (idea de los estoicos retomada por Plotino): gérmenes latentes en la materia que se desarrollarán con el tiempo, explicando así la aparición gradual de los seres.</p>
+  </div>
+
+  <button class="back-btn" onclick="showMain()">← Volver al inicio</button>
+</main>
+</div>
+
+<!-- ══════ SUBPAGE: COMENTARIO DE TEXTO ══════ -->
+<div id="sub-comentario" class="subpage">
+<main class="main-content">
+  <button class="back-btn" onclick="showMain()">← Volver al inicio</button>
+  <div class="subpage-hero" style="background:linear-gradient(135deg,#1a1a2e,#7C4DFF)">
+    <h2>Comentario: Capítulos XXVI y XXVII</h2>
+    <p>Libro XI de La Ciudad de Dios — El hombre como imagen de la Trinidad</p>
+  </div>
+
+  <div class="content-block">
+    <h3>Contexto inmediato: la búsqueda de reflejos de la Trinidad</h3>
+    <p>En los capítulos previos (24-25), Agustín ha buscado vestigios de la Trinidad en la creación: en la triple distinción de la filosofía (física, lógica, ética), en la naturaleza-doctrina-práctica, y en la distinción entre <strong>gozar</strong> (deleite por sí mismo) y <strong>usar</strong> (en vista de otra cosa). Debemos usar las cosas temporales para poder gozar de las eternas.</p>
+    <p>Agustín menciona diversos ternarios que reflejan la Trinidad: ser-vida-espíritu; ser-conocimiento-amor; mente-idea-pensamiento; fe-inteligencia-visión.</p>
+  </div>
+
+  <div class="content-block">
+    <h3>Párrafo 1: El hombre como imagen de Dios</h3>
+    <blockquote>«También nosotros reconocemos una imagen de Dios en nosotros. No es igual, más aún, muy distante; tampoco es coeterna [...]. Porque en realidad existimos, y conocemos que existimos, y amamos el ser así y conocerlo.»</blockquote>
+    <p>El hombre conserva siempre la imagen de Dios, ya «borrada y semi desvanecida», ya «oscura y desfigurada», ya «clara y hermosa». La semejanza se pierde por el pecado original y debe ser recuperada por la virtud y la gracia.</p>
+    <p>Agustín precisa que el ser humano es imagen de Dios <strong>por razón de la mente</strong>, la parte más noble del alma. Las tres facultades del alma racional (memoria, entendimiento, voluntad) son reflejo de las tres personas de la Trinidad (Padre, Hijo, Espíritu Santo).</p>
+  </div>
+
+  <div class="content-block">
+    <h3>Párrafo 3: «Si fallor, sum» — contra los escépticos</h3>
+    <blockquote>«¿Y si te engañas? Si me engaño, existo; pues quien no existe no puede tampoco engañarse.»</blockquote>
+    <p>Aparece con claridad el anticipo agustiniano del cogito de Descartes. Mientras Descartes dirá «pienso, luego existo», Agustín afirma: <strong>si me equivoco, existo</strong> (<em>si fallor, sum</em>).</p>
+    <p>Nos podemos equivocar en cualquier cosa pero no en el hecho de que existimos. Y si sabemos que existimos, entonces sabemos algo, es decir: conocemos. El ser y la conciencia van unidos. Y junto a estas verdades aparece la tercera: que <strong>amamos</strong> — amamos existir, amamos nuestra vida, amamos nuestra capacidad de conocer.</p>
+    <p>El amor no es menos importante que el ser y la conciencia. «Pues no se llama justamente varón bueno al que sabe lo que es bueno, sino al que ama», escribe Agustín.</p>
+  </div>
+
+  <div class="content-block">
+    <h3>Párrafo 5: Todos quieren existir</h3>
+    <p>Agustín sostiene que tan agradable es por inclinación natural la existencia, que ni los desgraciados quieren morir. Si se les ofreciera la inmortalidad, aun con su miseria, preferirían vivir siempre así a dejar definitivamente la existencia.</p>
+    <p>Enlaza así la primera verdad (existimos) con el deseo universal de felicidad: nadie que no quiera existir puede querer ser feliz. La felicidad se concreta para nosotros en el <strong>deleite</strong>, distinguiéndose tres tipos: el deleite de los sentidos, el deleite espiritual en nosotros mismos, y el deleite de Dios — en este último se encuentra la verdadera felicidad.</p>
+  </div>
+
+  <button class="back-btn" onclick="showMain()">← Volver al inicio</button>
+</main>
+</div>
+
+<!-- ══════ MODALES ══════ -->
+
+<!-- Modal: Vida -->
+<div class="modal-overlay" id="modalVida" onclick="closeModalOutside(event)">
+<div class="modal">
+  <div class="modal-header">
+    <div class="modal-header-icon" style="background:rgba(212,168,75,.1);color:var(--accent-gold)">📜</div>
+    <h2>Vida de San Agustín</h2>
+    <button class="modal-close" onclick="closeModal('modalVida')">✕</button>
+  </div>
+  <div class="modal-body">
+    <div class="timeline">
+      <div class="timeline-item"><div class="timeline-date">354</div><div class="timeline-text">Nace en Tagaste (actual Argelia). Madre cristiana (Mónica), padre pagano (Patricio).</div></div>
+      <div class="timeline-item"><div class="timeline-date">c. 373</div><div class="timeline-text">Lee el <em>Hortensio</em> de Cicerón, que despierta en él el amor por la sabiduría. Se hace maniqueo.</div></div>
+      <div class="timeline-item"><div class="timeline-date">c. 374-382</div><div class="timeline-text">Nueve años como «oyente» maniqueo. Enseña retórica en Cartago.</div></div>
+      <div class="timeline-item"><div class="timeline-date">384</div><div class="timeline-text">Se traslada a Milán. Conoce al obispo Ambrosio. Descubre a Plotino y el neoplatonismo.</div></div>
+      <div class="timeline-item"><div class="timeline-date">386</div><div class="timeline-text">Conversión al cristianismo. Retiro en Casiciaco; escribe sus primeras obras filosóficas.</div></div>
+      <div class="timeline-item"><div class="timeline-date">387</div><div class="timeline-text">Bautismo en Milán por San Ambrosio. Muerte de su madre Mónica.</div></div>
+      <div class="timeline-item"><div class="timeline-date">396</div><div class="timeline-text">Nombrado obispo de Hipona. Dedicará su vida a la predicación y la escritura.</div></div>
+      <div class="timeline-item"><div class="timeline-date">397-401</div><div class="timeline-text">Escribe las <em>Confesiones</em>, su obra autobiográfica más célebre.</div></div>
+      <div class="timeline-item"><div class="timeline-date">413-426</div><div class="timeline-text">Escribe <em>La Ciudad de Dios</em>, su obra más monumental.</div></div>
+      <div class="timeline-item"><div class="timeline-date">430</div><div class="timeline-text">Muere en Hipona mientras los vándalos asedian la ciudad.</div></div>
+    </div>
+    <h3>Obras principales</h3>
+    <p>Agustín no fue un pensador sistemático, pero sí un escritor pródigo: sus obras rondan el centenar. Posee un estilo de gran riqueza literaria, siempre sugerente, a veces excesivamente retórico, muchas veces sutil y poético, particularmente rico en antítesis.</p>
+    <p>Destacan: <em>Confesiones</em>, <em>La Ciudad de Dios</em>, <em>De la Trinidad</em>, <em>Contra los académicos</em>, <em>Sobre el libre albedrío</em>, <em>De la verdadera religión</em> y <em>De Magistro</em>.</p>
+  </div>
+</div>
+</div>
+
+<!-- Modal: Dios y el hombre -->
+<div class="modal-overlay" id="modalDios" onclick="closeModalOutside(event)">
+<div class="modal">
+  <div class="modal-header">
+    <div class="modal-header-icon" style="background:rgba(232,93,117,.1);color:var(--accent-rose)">✦</div>
+    <h2>Dios y el ser humano</h2>
+    <button class="modal-close" onclick="closeModal('modalDios')">✕</button>
+  </div>
+  <div class="modal-body">
+    <h3>Dios: incognoscible y cognoscible</h3>
+    <p>Dios es <strong>inefable</strong>: no se puede expresar en palabras lo que realmente es. Esta es la <strong>teología apofática o negativa</strong>. «Más fácilmente decimos lo que no es que lo que es.»</p>
+    <p>Sin embargo, a Dios también se le conoce: el ser humano es capaz de Dios, porque nuestra inteligencia puede alcanzar cierto conocimiento de Él, y porque Dios se ha revelado.</p>
+    <p>Para Agustín, Dios es el <strong>Ser</strong> con mayúsculas (basándose en Éxodo III, 14: «Yo soy el que soy»). Es eterno, inmutable, espiritual, simple, bondad suprema, belleza suprema y Verdad.</p>
+
+    <h3>El ser humano como imago Dei</h3>
+    <p>El hombre está formado por <strong>cuerpo y alma</strong>. No es solo el alma, como pensaba Platón. Sin embargo, es el alma la que propiamente se asemeja a Dios. El cuerpo no tiene un origen diabólico — Agustín se distancia de gnósticos y maniqueos.</p>
+    <p>Las tres facultades del alma racional reflejan la Trinidad:</p>
+    <p>
+      <span class="concept-chip concept-chip--violet">Memoria → Padre</span>
+      <span class="concept-chip concept-chip--gold">Entendimiento → Hijo</span>
+      <span class="concept-chip concept-chip--rose">Voluntad → Espíritu Santo</span>
+    </p>
+    <p>Dios reside en el alma: a Dios se le encuentra ahondando, profundizando en nuestro interior. Agustín parece incluso anticipar el descubrimiento del inconsciente cuando afirma que «existe en el hombre una zona de la que nada conoce». «No puedo comprender todo lo que soy.»</p>
+  </div>
+</div>
+</div>
+
+<!-- Modal: Amor y felicidad -->
+<div class="modal-overlay" id="modalAmor" onclick="closeModalOutside(event)">
+<div class="modal">
+  <div class="modal-header">
+    <div class="modal-header-icon" style="background:rgba(38,166,154,.1);color:var(--accent-teal)">❤️</div>
+    <h2>El amor y la felicidad</h2>
+    <button class="modal-close" onclick="closeModal('modalAmor')">✕</button>
+  </div>
+  <div class="modal-body">
+    <h3>El voluntarismo agustiniano</h3>
+    <p>En Agustín se perfila un nuevo concepto de ser humano: ya no será ante todo el «animal racional» de Aristóteles. El <strong>amor</strong> y la <strong>voluntad</strong> ocupan un lugar central. «El amor es lo que conoce», llega a decir, y «el amor es el centro y el peso del ser humano».</p>
+    <p>Este voluntarismo será característico de los agustinianos posteriores (como Guillermo de Ockham), compensando la postura más intelectualista de Santo Tomás de Aquino.</p>
+
+    <h3>Concepción del amor</h3>
+    <p>Agustín concibe el universo como una jerarquización de bienes dispuestos en diferentes niveles de perfección y bondad, en cuanto semejanzas o imágenes más alejadas o cercanas a Dios.</p>
+    <p>El amor permite dividir a la Humanidad en dos «ciudades»: quienes aman a Dios y quienes se aman desordenadamente a sí mismos. Hay que distinguir entre el <strong>amor ordenado</strong> (dirigido a Dios como fin último) y el <strong>amor desordenado</strong> (que pone como fin lo que solo es medio).</p>
+
+    <h3>La felicidad</h3>
+    <p>Agustín continúa el ideal clásico socrático que asocia sabiduría, virtud y felicidad. Para él, la felicidad se concreta en el <strong>deleite</strong>, que es como el peso del alma. Distingue tres tipos:</p>
+    <ul>
+      <li><strong>Deleite de los sentidos</strong> (corporal).</li>
+      <li><strong>Deleite espiritual</strong> en nosotros mismos.</li>
+      <li><strong>Deleite de Dios</strong>: aquí se encuentra la felicidad verdadera, que consiste en el gozo de la verdad.</li>
+    </ul>
+    <blockquote>«El centro del alma no se halla en ningún espacio ocupado por forma de cuerpo, sino en el deleite, adonde se alegra de haber llegado por el amor.»</blockquote>
+    <p>Nadie que no quiera existir puede querer ser feliz. La felicidad tiene un carácter trascendental: los seres humanos no pueden alcanzarla por sus propios medios en este mundo.</p>
+  </div>
+</div>
+</div>
+
+<!-- Modal: Problema del mal -->
+<div class="modal-overlay" id="modalMal" onclick="closeModalOutside(event)">
+<div class="modal">
+  <div class="modal-header">
+    <div class="modal-header-icon" style="background:rgba(232,93,117,.1);color:var(--accent-rose)">⚡</div>
+    <h2>El problema del mal</h2>
+    <button class="modal-close" onclick="closeModal('modalMal')">✕</button>
+  </div>
+  <div class="modal-body">
+    <h3>El mal como privación</h3>
+    <p>El problema del mal es uno de los que más preocupó a Agustín. «¿Quién plantó en mi alma esta semilla amarga, habiendo sido yo hecho por mi dulcísimo Dios?», se pregunta en sus <em>Confesiones</em>.</p>
+    <p>Contra los maniqueos, que sostenían que el mal es una sustancia o principio independiente, Agustín afirma que <strong>el mal no tiene poder ni consistencia propios</strong>: no es un ser o una sustancia, sino una <strong>privación de bien</strong> (usando terminología aristotélica).</p>
+    <p>Todo lo creado por Dios es bueno. El mal no tiene existencia propia, sino que es la ausencia o carencia de bien en algo que debería poseerlo.</p>
+
+    <h3>El mal moral: libertad y pecado</h3>
+    <p>A Agustín le interesó sobre todo el problema del <strong>mal moral</strong>. El mal se origina en el pecado y este es consecuencia de un <strong>deficiente uso de la libertad</strong>. El ser humano, dotado de libre albedrío, puede elegir el bien o alejarse de él.</p>
+    <p>El problema de la libertad es vital y grave en San Agustín: ¿cómo conciliar la libertad humana con la omnisciencia divina y la necesidad de la gracia?</p>
+
+    <h3>Libertad y gracia: contra los pelagianos</h3>
+    <p>Pelagio minimizaba los efectos del pecado original y creía que el ser humano podía realizar el bien por sí mismo. Agustín, en cambio, insiste en que la voluntad humana está herida por el pecado original y necesita la <strong>gracia divina</strong> para orientarse hacia el bien.</p>
+    <p>Sin la gracia, la libertad humana tiende al mal. Pero la gracia no anula la libertad: la restaura y la potencia. Este tema será una de las cuestiones más debatidas del pensamiento cristiano posterior.</p>
+  </div>
+</div>
+</div>
+
+<!-- ══════ FOOTER ══════ -->
+<footer>
+  <div class="brand">San Agustín de Hipona</div>
+  <p>Historia de la Filosofía — IES Alquipir, Cehegín — Prof. Francisco Jiménez</p>
+</footer>
+
+<script>
+// ══════ NAVIGATION ══════
+function showMain(){
+  document.querySelectorAll('.subpage').forEach(s=>s.classList.remove('active'));
+  document.getElementById('mainPage').classList.add('active');
+  document.querySelectorAll('.nav-link').forEach(n=>n.classList.remove('active'));
+  document.querySelectorAll('.nav-link')[0].classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function goToSub(id){
+  document.querySelectorAll('.subpage').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.nav-link').forEach(n=>{
+    n.classList.remove('active');
+    if(n.getAttribute('onclick')&&n.getAttribute('onclick').includes(id)) n.classList.add('active');
+  });
+  window.scrollTo({top:document.getElementById('mainNav').offsetTop,behavior:'smooth'});
+}
+
+// ══════ MODALS ══════
+function openModal(id){
+  const m=document.getElementById(id);
+  m.style.display='flex';
+  requestAnimationFrame(()=>m.classList.add('show'));
+  document.body.style.overflow='hidden';
+}
+function closeModal(id){
+  const m=document.getElementById(id);
+  m.classList.remove('show');
+  setTimeout(()=>{m.style.display='none';document.body.style.overflow=''},300);
+}
+function closeModalOutside(e){if(e.target===e.currentTarget){closeModal(e.target.id)}}
+
+// ══════ ACCORDIONS ══════
+function toggleAccordion(el){el.parentElement.classList.toggle('open')}
+
+// ══════ STICKY NAV SHADOW ══════
+window.addEventListener('scroll',()=>{
+  document.getElementById('mainNav').classList.toggle('scrolled',window.scrollY>100);
+});
+</script>
+</body>
+</html>
